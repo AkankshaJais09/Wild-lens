@@ -1,0 +1,284 @@
+@import 'tailwindcss';
+@config '../../tailwind.config.js';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* ══════════════════════════════════════════════════════════
+   WILD LENS — Cinematic Virtual Zoo  ·  Design Tokens
+   ══════════════════════════════════════════════════════════ */
+
+@theme {
+    /* ── Color Palette ── */
+    --color-background: #0A0E0B;
+    --color-foreground: #F2F0E8;
+    --color-muted: #8A8F85;
+    --color-savanna: #D4A847;
+    --color-savanna-light: #E2C06A;
+    --color-savanna-dark: #B8902E;
+    --color-jungle: #3DBE6E;
+    --color-jungle-light: #5DD98A;
+    --color-jungle-dark: #2A9B52;
+    --color-ocean: #2D7DD2;
+    --color-ocean-light: #4E9AE8;
+    --color-ocean-dark: #1D5FA6;
+    --color-card: #111612;
+    --color-card-hover: #1A201C;
+    --color-border: rgba(212, 168, 71, 0.12);
+
+    /* ── Typography ── */
+    --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+
+    /* ── Shadows ── */
+    --shadow-gold-sm: 0 4px 20px rgba(212, 168, 71, 0.2);
+    --shadow-gold-md: 0 4px 24px rgba(212, 168, 71, 0.3);
+    --shadow-gold-lg: 0 8px 32px rgba(212, 168, 71, 0.45);
+    --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.4);
+    --shadow-habitat: 0 24px 80px rgba(0, 0, 0, 0.5);
+    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+    /* ── Transitions ── */
+    --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-bounce-soft: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* ── Animations ── */
+    --animate-fade-in-up: fade-in-up 0.8s var(--ease-smooth) both;
+    --animate-fade-in: fade-in 1s ease both;
+    --animate-pulse-dot: pulse-dot 2s infinite;
+
+    @keyframes fade-in-up {
+        from { opacity: 0; transform: translateY(30px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fade-in {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+    }
+    @keyframes pulse-dot {
+        0%, 100% { opacity: 0.4; }
+        50%      { opacity: 1; }
+    }
+    @keyframes float-particle {
+        0%   { opacity: 0; transform: translateY(100vh) scale(0); }
+        20%  { opacity: 0.6; }
+        80%  { opacity: 0.4; }
+        100% { opacity: 0; transform: translateY(-20vh) scale(1.5); }
+    }
+    @keyframes scroll-pulse {
+        0%   { opacity: 0.2; height: 20px; }
+        50%  { opacity: 1; height: 40px; }
+        100% { opacity: 0.2; height: 20px; }
+    }
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   BASE LAYER — Global Defaults
+   ══════════════════════════════════════════════════════════ */
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        font-family: var(--font-body);
+        background-color: var(--color-background);
+        color: var(--color-foreground);
+        overflow-x: hidden;
+        line-height: 1.6;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--color-background); }
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, var(--color-savanna), var(--color-savanna-dark));
+        border-radius: 3px;
+    }
+
+    /* ── Selection ── */
+    ::selection {
+        background: rgba(212, 168, 71, 0.25);
+        color: var(--color-foreground);
+    }
+
+    /* ── Headings ── */
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-heading);
+        color: var(--color-foreground);
+    }
+
+    /* ── Links ── */
+    a {
+        transition: color 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* ── Film grain overlay ── */
+    body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 9999;
+    }
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   CUSTOM UTILITIES — Glassmorphism, Gradients & Effects
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Glassmorphism ── */
+@utility glass {
+    background: rgba(10, 14, 11, 0.6);
+    backdrop-filter: blur(20px) saturate(1.8);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8);
+    border: 1px solid var(--color-border);
+}
+
+@utility glass-light {
+    background: rgba(17, 22, 18, 0.5);
+    backdrop-filter: blur(16px) saturate(1.5);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    border: 1px solid rgba(212, 168, 71, 0.08);
+}
+
+@utility glass-heavy {
+    background: rgba(10, 14, 11, 0.85);
+    backdrop-filter: blur(32px) saturate(2);
+    -webkit-backdrop-filter: blur(32px) saturate(2);
+    border: 1px solid var(--color-border);
+}
+
+@utility glass-card {
+    background: rgba(17, 22, 18, 0.65);
+    backdrop-filter: blur(20px) saturate(1.6);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-glass);
+}
+
+@utility glass-savanna {
+    background: rgba(212, 168, 71, 0.08);
+    backdrop-filter: blur(20px) saturate(1.8);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8);
+    border: 1px solid rgba(212, 168, 71, 0.2);
+}
+
+@utility glass-jungle {
+    background: rgba(61, 190, 110, 0.08);
+    backdrop-filter: blur(20px) saturate(1.8);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8);
+    border: 1px solid rgba(61, 190, 110, 0.2);
+}
+
+@utility glass-ocean {
+    background: rgba(45, 125, 210, 0.08);
+    backdrop-filter: blur(20px) saturate(1.8);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8);
+    border: 1px solid rgba(45, 125, 210, 0.2);
+}
+
+/* ── Gradient Backgrounds ── */
+@utility gradient-gold {
+    background: linear-gradient(135deg, var(--color-savanna), var(--color-savanna-light));
+}
+
+@utility gradient-jungle {
+    background: linear-gradient(135deg, var(--color-jungle), var(--color-jungle-light));
+}
+
+@utility gradient-ocean {
+    background: linear-gradient(135deg, var(--color-ocean), var(--color-ocean-light));
+}
+
+@utility gradient-cinematic {
+    background: linear-gradient(135deg, #0A0E0B 0%, #1a1a12 30%, #0d1a12 70%, #0A0E0B 100%);
+}
+
+/* ── Text Gradients ── */
+@utility text-gradient-gold {
+    background: linear-gradient(135deg, var(--color-savanna), var(--color-savanna-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@utility text-gradient-jungle {
+    background: linear-gradient(135deg, var(--color-jungle), var(--color-jungle-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@utility text-gradient-ocean {
+    background: linear-gradient(135deg, var(--color-ocean), var(--color-ocean-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ── Cinematic Overlay Gradients ── */
+@utility overlay-bottom {
+    background: linear-gradient(180deg, transparent 40%, rgba(10, 14, 11, 0.9) 100%);
+}
+
+@utility overlay-full {
+    background: linear-gradient(180deg, rgba(10, 14, 11, 0.2) 0%, rgba(10, 14, 11, 0.95) 85%);
+}
+
+@utility overlay-radial-gold {
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(212, 168, 71, 0.08), transparent 70%);
+}
+
+@utility overlay-radial-jungle {
+    background: radial-gradient(ellipse 70% 50% at 50% 30%, rgba(61, 190, 110, 0.07), transparent 70%);
+}
+
+/* ── Smooth Transition Presets ── */
+@utility transition-smooth {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@utility transition-lift {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.4s ease,
+                border-color 0.3s ease;
+}
+
+@utility hover-lift {
+    &:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-card);
+    }
+}
+
+@utility hover-glow-gold {
+    &:hover {
+        border-color: rgba(212, 168, 71, 0.35);
+        box-shadow: var(--shadow-gold-md);
+    }
+}
+
+/* ── Border Accents ── */
+@utility border-gold {
+    border: 1px solid rgba(212, 168, 71, 0.3);
+}
+
+@utility border-jungle {
+    border: 1px solid rgba(61, 190, 110, 0.3);
+}
+
+@utility border-ocean {
+    border: 1px solid rgba(45, 125, 210, 0.3);
+}
